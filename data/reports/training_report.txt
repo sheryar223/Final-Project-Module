@@ -1,0 +1,61 @@
+================================================================================
+MODEL TRAINING REPORT
+Calorie Burn Prediction Project
+Authors: Sheryar & Shamoon Waheed
+================================================================================
+
+DATASET SUMMARY:
+--------------------------------------------------------------------------------
+Training samples: 20,976
+Validation samples: 4,495
+Test samples: 4,496
+Features: 12
+Target: Calories
+
+MODEL COMPARISON:
+--------------------------------------------------------------------------------
+            Model  Train R²   Val R²  Test R²   Val MAE  Test MAE  CV R² Mean  CV R² Std
+Linear Regression  0.924620 0.925237 0.921192 29.815544 30.100499    0.924531   0.001837
+ Ridge Regression  0.924620 0.925236 0.921202 29.814658 30.097932    0.924531   0.001838
+ Lasso Regression  0.924213 0.924824 0.921223 29.889105 30.110445    0.924142   0.001887
+    Random Forest  0.999780 0.999652 0.999404  1.171549  1.268327    0.999441   0.000113
+Gradient Boosting  0.999555 0.999394 0.999316  2.577061  2.645992    0.999297   0.000067
+
+BEST MODEL:
+--------------------------------------------------------------------------------
+Name: Random Forest
+Type: RandomForestRegressor
+
+Performance Metrics:
+  Train R²: 0.9998
+  Validation R²: 0.9997
+  Test R²: 0.9994
+  Cross-validation R²: 0.9994 ± 0.0001
+
+  Test MAE: 1.27 kcal
+  Test RMSE: 3.88 kcal
+
+Overfitting Check:
+  Train-Val gap: 0.0001
+  Status: Excellent generalization
+
+
+FEATURE IMPORTANCE:
+--------------------------------------------------------------------------------
+       Feature  Importance
+      Duration    0.691844
+     Burn_Rate    0.296321
+    Heart_Rate    0.011662
+           BMI    0.000043
+ HR_Percentage    0.000041
+        Weight    0.000030
+        Height    0.000021
+           Age    0.000010
+     Body_Temp    0.000009
+Temp_Deviation    0.000009
+        Max_HR    0.000008
+Gender_Encoded    0.000001
+
+================================================================================
+END OF REPORT
+================================================================================

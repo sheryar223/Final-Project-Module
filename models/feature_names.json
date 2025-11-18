@@ -1,0 +1,21 @@
+{
+  "numerical_features": [
+    "Age",
+    "Height",
+    "Weight",
+    "Duration",
+    "Heart_Rate",
+    "Body_Temp",
+    "BMI",
+    "Burn_Rate",
+    "Max_HR",
+    "HR_Percentage",
+    "Temp_Deviation",
+    "Gender_Encoded"
+  ],
+  "categorical_features": [
+    "Gender"
+  ],
+  "target": "Calories",
+  "feature_count": 12
+}

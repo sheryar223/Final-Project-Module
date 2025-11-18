@@ -1,0 +1,84 @@
+================================================================================
+EXPLORATORY DATA ANALYSIS REPORT
+Calorie Burn Prediction Project
+Authors: Sheryar & Shamoon Waheed
+================================================================================
+
+1. DATASET OVERVIEW
+--------------------------------------------------------------------------------
+Total Samples: 30,000
+Total Features: 10
+Memory Usage: 7.08 MB
+Missing Values: 0
+Duplicate Rows: 0
+
+Columns:
+  - Gender (object): 2 unique values
+  - Age (int64): 62 unique values
+  - Height (float64): 538 unique values
+  - Weight (float64): 643 unique values
+  - Duration (float64): 803 unique values
+  - Heart_Rate (float64): 141 unique values
+  - Body_Temp (float64): 52 unique values
+  - Calories (float64): 5432 unique values
+  - Source (object): 2 unique values
+  - User_ID (object): 30000 unique values
+
+2. STATISTICAL SUMMARY
+--------------------------------------------------------------------------------
+                Age        Height        Weight      Duration    Heart_Rate     Body_Temp      Calories
+count  30000.000000  30000.000000  30000.000000  30000.000000  30000.000000  30000.000000  30000.000000
+mean      42.099367    171.478223     71.638073     29.497380    107.028333     38.849347    200.154037
+std       14.682916     12.394444     13.446721     19.388274     24.314490      1.340736    162.252953
+min       18.000000    123.000000     36.000000      1.000000     60.000000     36.400000      1.000000
+25%       30.000000    162.300000     61.400000     15.000000     90.000000     37.600000     76.000000
+50%       40.000000    170.700000     69.700000     26.000000    101.000000     38.500000    160.000000
+75%       52.000000    180.000000     80.600000     41.100000    117.000000     40.200000    284.900000
+max       79.000000    222.000000    132.000000     90.000000    200.000000     41.500000   1122.500000
+
+3. CALORIES ANALYSIS
+--------------------------------------------------------------------------------
+Mean: 200.15 kcal
+Median: 160.00 kcal
+Std Dev: 162.25 kcal
+Min: 1.00 kcal
+Max: 1122.50 kcal
+Range: 1121.50 kcal
+
+4. GENDER DISTRIBUTION
+--------------------------------------------------------------------------------
+Gender
+female    15032
+male      14968
+
+6. CORRELATION ANALYSIS
+--------------------------------------------------------------------------------
+Correlation with Calories:
+Calories      1.000000
+Duration      0.770222
+Heart_Rate    0.687894
+Age          -0.003528
+Weight       -0.041183
+Height       -0.065167
+Body_Temp    -0.422066
+
+7. OUTLIER DETECTION
+--------------------------------------------------------------------------------
+Age: 0 outliers (0.00%)
+  Valid range (IQR): [-3.00, 85.00]
+Height: 126 outliers (0.42%)
+  Valid range (IQR): [135.75, 206.55]
+Weight: 147 outliers (0.49%)
+  Valid range (IQR): [32.60, 109.40]
+Duration: 520 outliers (1.73%)
+  Valid range (IQR): [-24.15, 80.25]
+Heart_Rate: 1498 outliers (4.99%)
+  Valid range (IQR): [49.50, 157.50]
+Body_Temp: 0 outliers (0.00%)
+  Valid range (IQR): [33.70, 44.10]
+Calories: 809 outliers (2.70%)
+  Valid range (IQR): [-237.35, 598.25]
+
+================================================================================
+END OF REPORT
+================================================================================

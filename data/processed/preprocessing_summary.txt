@@ -1,0 +1,39 @@
+================================================================================
+PREPROCESSING SUMMARY
+================================================================================
+
+DATASET SUMMARY:
+  Original samples: 30,000
+  After outlier removal: 29,967
+  
+FEATURES:
+  Numerical: 12
+  Categorical: 1 (encoded)
+  Total: 12
+  
+SPLITS:
+  Training: 20,976 (70.0%)
+  Validation: 4,495 (15.0%)
+  Test: 4,496 (15.0%)
+  
+TARGET VARIABLE:
+  Name: Calories
+  Train mean: 199.19 kcal
+  Train std: 160.25 kcal
+  Train range: [1, 910]
+  
+PREPROCESSING APPLIED:
+  ✓ Feature engineering (BMI, burn rate, HR%, etc.)
+  ✓ Missing value imputation
+  ✓ Categorical encoding
+  ✓ Outlier removal (IQR method, threshold=3.0)
+  ✓ Train-val-test split (70-15-15)
+  ✓ Feature scaling (StandardScaler)
+  
+FILES SAVED:
+  ✓ train_data.csv (20,976 rows)
+  ✓ val_data.csv (4,495 rows)
+  ✓ test_data.csv (4,496 rows)
+  ✓ scaler.pkl
+  ✓ label_encoder.pkl
+  ✓ feature_names.json

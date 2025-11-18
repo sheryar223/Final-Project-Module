@@ -1,0 +1,79 @@
+{
+  "model_name": "Random Forest",
+  "model_type": "RandomForestRegressor",
+  "train_r2": 0.9997798003437844,
+  "val_r2": 0.9996523756693753,
+  "test_r2": 0.9994043581663803,
+  "test_mae": 1.2683274033910807,
+  "test_rmse": 3.878473439819495,
+  "cv_mean": 0.9994414152790265,
+  "cv_std": 0.00011308925060502274,
+  "features": [
+    "Age",
+    "Height",
+    "Weight",
+    "Duration",
+    "Heart_Rate",
+    "Body_Temp",
+    "BMI",
+    "Burn_Rate",
+    "Max_HR",
+    "HR_Percentage",
+    "Temp_Deviation",
+    "Gender_Encoded"
+  ],
+  "n_features": 12,
+  "train_samples": 20976,
+  "all_models_comparison": [
+    {
+      "Model": "Linear Regression",
+      "Train R\u00b2": 0.9246203633528697,
+      "Val R\u00b2": 0.9252369345078946,
+      "Test R\u00b2": 0.9211922102932808,
+      "Val MAE": 29.815543911127126,
+      "Test MAE": 30.100498925232078,
+      "CV R\u00b2 Mean": 0.9245308877917473,
+      "CV R\u00b2 Std": 0.0018373142432150994
+    },
+    {
+      "Model": "Ridge Regression",
+      "Train R\u00b2": 0.9246201984178397,
+      "Val R\u00b2": 0.9252360968015297,
+      "Test R\u00b2": 0.9212024066670796,
+      "Val MAE": 29.814658012295837,
+      "Test MAE": 30.097931879707712,
+      "CV R\u00b2 Mean": 0.9245310887599663,
+      "CV R\u00b2 Std": 0.0018380059019116961
+    },
+    {
+      "Model": "Lasso Regression",
+      "Train R\u00b2": 0.9242131641819767,
+      "Val R\u00b2": 0.9248238311449452,
+      "Test R\u00b2": 0.9212226907839555,
+      "Val MAE": 29.8891048436277,
+      "Test MAE": 30.110444903379193,
+      "CV R\u00b2 Mean": 0.9241422489885727,
+      "CV R\u00b2 Std": 0.0018868871545175098
+    },
+    {
+      "Model": "Random Forest",
+      "Train R\u00b2": 0.9997798003437844,
+      "Val R\u00b2": 0.9996523756693753,
+      "Test R\u00b2": 0.9994043581663803,
+      "Val MAE": 1.171548904776846,
+      "Test MAE": 1.2683274033910807,
+      "CV R\u00b2 Mean": 0.9994414152790265,
+      "CV R\u00b2 Std": 0.00011308925060502274
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Train R\u00b2": 0.9995552328899758,
+      "Val R\u00b2": 0.9993939860416989,
+      "Test R\u00b2": 0.9993156093248604,
+      "Val MAE": 2.577061211239401,
+      "Test MAE": 2.645992463187997,
+      "CV R\u00b2 Mean": 0.9992966899131229,
+      "CV R\u00b2 Std": 6.655491508484225e-05
+    }
+  ]
+}
