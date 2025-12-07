@@ -666,17 +666,129 @@ with st.sidebar:
         workout_display = f"{sets}×{reps}"
         st.caption(f"⏱️ ~{duration:.1f} minutes")
     
-    st.markdown("**📊 Your Stats**")
+    st.markdown("**📊 Your Physiological Stats**")
     
+    # Calculate personalized heart rate zones based on user's age
+    max_hr = 220 - age
+    resting_hr = 60
+    
+    # Calculate training zones using Karvonen Formula
+    zone1 = int(resting_hr + 0.5 * (max_hr - resting_hr))  # 50-60% - Light
+    zone2 = int(resting_hr + 0.6 * (max_hr - resting_hr))  # 60-70% - Moderate
+    zone3 = int(resting_hr + 0.7 * (max_hr - resting_hr))  # 70-80% - Hard
+    zone4 = int(resting_hr + 0.8 * (max_hr - resting_hr))  # 80-90% - Maximum
+    
+    # Smart suggestion based on workout intensity (MET value)
     if workout_info['MET'] < 4:
-        suggested_hr, suggested_temp = 90, 37.2
+        suggested_hr = zone1
+        suggested_temp = 37.2
+        intensity_label = "🟢 Light Intensity"
+        zone_description = f"{zone1}-{zone2} BPM"
     elif workout_info['MET'] < 7:
-        suggested_hr, suggested_temp = 120, 37.8
+        suggested_hr = zone2
+        suggested_temp = 37.8
+        intensity_label = "🟡 Moderate Intensity"
+        zone_description = f"{zone2}-{zone3} BPM"
     else:
-        suggested_hr, suggested_temp = 150, 38.5
+        suggested_hr = zone3
+        suggested_temp = 38.5
+        intensity_label = "🟠 High Intensity"
+        zone_description = f"{zone3}-{zone4} BPM"
     
-    heart_rate = st.number_input("Heart Rate (BPM)", 60, 200, suggested_hr)
-    body_temp = st.number_input("Body Temp (°C)", 36.0, 40.0, suggested_temp, 0.1)
+    # Show AI-suggested heart rate for this workout
+    st.info(f"""
+    **AI Suggestion for {selected_workout}:**  
+    {intensity_label} → **{suggested_hr} BPM** ({zone_description})
+    """)
+    
+    # Heart Rate Input with tooltip
+    heart_rate = st.number_input(
+        "💓 Heart Rate (BPM)", 
+        min_value=60, 
+        max_value=200, 
+        value=suggested_hr,
+        help=f"Your maximum safe heart rate is {max_hr} BPM. See guide below for your personalized zones."
+    )
+    
+    # HEART RATE GUIDE - Expandable
+    with st.expander("📊 My Heart Rate Zones & Measurement Guide"):
+        st.markdown(f"""
+        ### Your Personalized HR Zones
+        **Age:** {age} years | **Max HR:** {max_hr} BPM (220 - {age})
+        """)
+        
+        # Create zone reference table
+        zones_df = pd.DataFrame({
+            '': ['🟢 Zone 1', '🟡 Zone 2', '🟠 Zone 3', '🔴 Zone 4'],
+            'BPM Range': [
+                f"{zone1}-{zone2}",
+                f"{zone2}-{zone3}",
+                f"{zone3}-{zone4}",
+                f"{zone4}-{max_hr}"
+            ],
+            'Intensity': ['Light', 'Moderate', 'Hard', 'Maximum'],
+            'Examples': ['Walking, Yoga', 'Jogging, Cycling', 'Running, HIIT', 'Sprints'],
+            'Can You Talk?': ['Full sentences', 'Yes, easily', 'Short phrases', 'No']
+        })
+        
+        st.dataframe(zones_df, width='stretch', hide_index=True)
+        
+        st.markdown(f"""
+        ---
+        ### 📱 How to Measure Your Heart Rate
+        
+        ** Manual Pulse Check** ✋
+        1. Place 2 fingers on wrist (below thumb) or neck
+        2. Count beats for 15 seconds
+        3. Multiply by 4 = BPM
+        4. Example: 30 beats × 4 = 120 BPM
+        
+        ---
+        ### 🎯 Current Workout Recommendation
+        
+        **{selected_workout}** ({workout_info['MET']} MET - {workout_info['category'].title()})
+        - **Target Zone:** {intensity_label}
+        - **Suggested HR:** {suggested_hr} BPM
+        - **Safe Range:** {zone_description}
+        - **Max Safe HR:** {max_hr} BPM
+        """)
+    
+    st.markdown("---")
+    
+    # Body Temperature Input with tooltip
+    body_temp = st.number_input(
+        "🌡️ Body Temperature (°C)", 
+        min_value=36.0, 
+        max_value=40.0, 
+        value=suggested_temp, 
+        step=0.1,
+        help="Normal resting: 36.5-37.5°C. During exercise: 37-39°C. See guide below."
+    )
+    
+    # BODY TEMPERATURE GUIDE - Expandable
+    with st.expander("🌡️ Body Temperature Guide"):
+        st.markdown("""
+        ### Temperature During Exercise
+        
+        **Normal Ranges:**
+        
+        | Temperature | Status | Activity Level |
+        |-------------|--------|----------------|
+        | 36.5-37.0°C | 🟦 Resting | No exercise |
+        | 37.0-37.5°C | 🟢 Light | Walking, Yoga |
+        | 37.5-38.0°C | 🟡 Moderate | Jogging, Cycling |
+        | 38.0-38.5°C | 🟠 Intense | Running, HIIT |
+        | 38.5-39.0°C | 🔴 Maximum | Sprints, Competition |
+        | > 39.0°C | ⛔ DANGER | Stop immediately! |
+        
+        ---
+        ### 🌡️ How to Measure
+        
+        **Best Methods:**
+        - Oral thermometer (under tongue)
+        - Ear (tympanic) thermometer
+        - Forehead (infrared) thermometer
+        """)
     
     is_valid, warnings, errors = validate_physiological_parameters(age, heart_rate, body_temp)
     
@@ -711,7 +823,7 @@ with st.sidebar:
 tab1, tab2, tab3, tab4 = st.tabs(["🎯 Results", "📅 7-Day Plan", "📊 History", "📈 Analytics"])
 
 # ============================================================================
-# TAB 1: RESULTS (FIX: Added rerun after save)
+# TAB 1: RESULTS
 # ============================================================================
 
 with tab1:
@@ -719,6 +831,7 @@ with tab1:
         params = st.session_state.prediction_params
         
         try:
+            # Calculate prediction
             prediction, lower, upper, feature_dict, metadata_pred = predict_calories_advanced(
                 gender, age, height, weight, params['duration'],
                 params['heart_rate'], params['body_temp'],
@@ -726,6 +839,29 @@ with tab1:
                 st.session_state.personalization_enabled
             )
             
+            # Calculate burn rate (needed for saving to history)
+            burn_rate = prediction / params['duration']
+            
+            # SAVE TO HISTORY FIRST (before displaying anything)
+            st.session_state.history.append({
+                'timestamp': datetime.now(),
+                'name': name,
+                'workout': params['selected_workout'],
+                'workout_icon': params['workout_info']['icon'],
+                'workout_display': params['workout_display'],
+                'duration': params['duration'],
+                'heart_rate': params['heart_rate'],
+                'calories': prediction,
+                'burn_rate': burn_rate,
+                'met_value': params['workout_info']['MET'],
+                'health_condition': health_condition,
+                'activity_level': activity_level
+            })
+            
+            # Clear trigger immediately
+            st.session_state.trigger_prediction = False
+            
+            # NOW display results (history already updated, count is correct)
             if metadata_pred['is_edge_case']:
                 st.warning("**⚠️ Edge Case Detected**")
                 for warning in metadata_pred['edge_warnings']:
@@ -754,7 +890,6 @@ with tab1:
                 """, unsafe_allow_html=True)
             
             with col3:
-                burn_rate = prediction / params['duration']
                 st.markdown(f"""
                 <div class='metric-card'>
                     <h3>Burn Rate</h3>
@@ -836,28 +971,8 @@ with tab1:
                     })
                     st.info("Noted!")
             
-            # FIX: Save to history and rerun to update count
-            st.session_state.history.append({
-                'timestamp': datetime.now(),
-                'name': name,
-                'workout': params['selected_workout'],
-                'workout_icon': params['workout_info']['icon'],
-                'workout_display': params['workout_display'],
-                'duration': params['duration'],
-                'heart_rate': params['heart_rate'],
-                'calories': prediction,
-                'burn_rate': burn_rate,
-                'met_value': params['workout_info']['MET'],
-                'health_condition': health_condition,
-                'activity_level': activity_level
-            })
-            
             st.success("✅ Saved to history!")
-            
-            # FIX: Clear trigger and rerun to update header count
-            st.session_state.trigger_prediction = False
-            st.rerun()  # Second rerun to refresh header with new count
-            
+        
         except Exception as e:
             st.error(f"❌ Prediction failed: {str(e)}")
             st.session_state.trigger_prediction = False
@@ -865,10 +980,9 @@ with tab1:
     else:
         st.info("👈 **Use the sidebar to plan your workout and predict calories!**")
         
-        # FIX: Show last 10 workouts instead of 5
         if st.session_state.history:
             st.markdown("### Recent Workouts")
-            recent = st.session_state.history[-10:]  # Changed from -5 to -10
+            recent = st.session_state.history[-10:]
             for workout in reversed(recent):
                 st.markdown(f"**{workout['workout_icon']} {workout['workout']}** - {workout['calories']:.0f} kcal")
             
@@ -1122,6 +1236,5 @@ st.markdown("---")
 st.markdown("""
 <div style='text-align: center; color: gray; padding: 1rem;'>
     <p>🎓 Final Year Project by Sheryar & Shamoon Waheed</p>
-    <p><small>Version 4.1 - Bug Fixes</small></p>
 </div>
 """, unsafe_allow_html=True)
